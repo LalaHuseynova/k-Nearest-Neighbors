@@ -48,20 +48,24 @@ class KNN: # knn de biz train ve test pointler arasida distance i hesbalayacgaiq
         distances= self._compute_distance(X) # test ve train arasindaki butun distancelari verir
         k_indices= np.argsort(distances,axis=1)[:,:self.k] # sort edende arraylerin deyerini yo indexlerini saxlayir
         k_neighbor_labels= self.y_train[k_indices]
-        if self.task=="classification":
+        if self.task == "classification":
             predictions = []
 
             for labels in k_neighbor_labels:
-                counts = np.bincount(labels) # 0 lariin sayi array 0 da 1 lerin sayi array 1 de yazir
-                prediction = np.argmax(counts) # maksimum indexinin goturur
+                counts = []
+                for cls in self.classes_:
+                    counts.append(np.sum(labels == cls))
+
+                prediction = self.classes_[np.argmax(counts)]
                 predictions.append(prediction)
 
-            return np.ndarray(predictions)
+            return np.array(predictions)
         elif self.task == "regression":
             return np.mean(k_neighbor_labels,axis=1)
         
         else:
-            raise ValueError("should be classification or regression")
+            raise ValueError("should be c" \
+            "lassification or regression")
         
     def predict_proba(self, X:np.ndarray) ->np.ndarray:
         if self.task != "classification":
@@ -71,8 +75,10 @@ class KNN: # knn de biz train ve test pointler arasida distance i hesbalayacgaiq
         k_indices = np.argsort(distances, axis=1)[:,:self.k]
         k_neighbors_labels= self.y_train[k_indices]
 
-        probabilities = np.zeros(X.shape[0], len(self.classes_))
+        probabilities = np.zeros((X.shape[0], len(self.classes_)))
 
         for i, labels in enumerate(k_neighbors_labels):
             for j, cls in enumerate(self.classes_):
                 probabilities[i,j]= np.sum(labels==cls)/ self.k
+
+        return probabilities

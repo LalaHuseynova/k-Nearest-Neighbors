@@ -1,0 +1,29 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest cache
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Mac system files
+.DS_Store
+
+# Generated plots / benchmark outputs
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Python build files
+build/
+dist/
+*.egg-info/
